@@ -4,7 +4,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-13%2B-black.svg?logo=next.js)](https://nextjs.org/)
 [![LangChain](https://img.shields.io/badge/LangChain-JS-blue.svg?logo=langchain)](https://js.langchain.com/)
 
-AstraAI is a full-stack AI agent built with Next.js and LangChain. It features a ReAct-style agent powered by LangGraph, supporting multiple LLMs (OpenAI, Groq, Google Gemini), and custom tools for web browsing (Firecrawl), image generation (DALL·E), and email sending (Resend). The agent maintains conversation memory via checkpoints and streams responses in real-time.
+omniAI is a full-stack AI agent built with Next.js and LangChain. It features a ReAct-style agent powered by LangGraph, supporting multiple LLMs (OpenAI, Groq, Google Gemini), and custom tools for web browsing (Firecrawl), image generation (DALL·E), and email sending (Resend). The agent maintains conversation memory via checkpoints and streams responses in real-time.
 
 Perfect for building interactive chatbots, research assistants, or multi-tool AI apps. Deployable to Vercel with ease.
 
@@ -76,7 +76,7 @@ omni-ai/
 │   │   └── chat.js          # Streaming API handler
 │   └── chat.js              # Chat UI page
 ├── lib/
-│   └── astra-agent.js       # Agent + tools setup
+│   └── omni-agent.js       # Agent + tools setup
 ├── .env                     # Secrets
 ├── next.config.js           # (Optional: Path aliases)
 └── package.json
@@ -84,7 +84,7 @@ omni-ai/
 
 ### Key Files Explained
 
-- **`lib/astra-agent.js`**: Core agent logic. Defines tools with `DynamicTool`, selects LLMs, and creates LangGraph ReAct agent.
+- **`lib/omni-agent.js`**: Core agent logic. Defines tools with `DynamicTool`, selects LLMs, and creates LangGraph ReAct agent.
 - **`pages/api/chat.js`**: Handles POST requests, formats messages, streams responses (deltas only to avoid duplicates).
 - **`App/page.js`**: Client-side chat component with streaming fetch, ReactMarkdown for formatted output.
 
@@ -113,7 +113,7 @@ omni-ai/
 
 ### Adding Tools
 
-Extend in `astra-agent.js`:
+Extend in `omni-agent.js`:
 ```javascript
 const newTool = new DynamicTool({
   name: "search",
